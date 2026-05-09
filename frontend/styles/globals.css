@@ -1,0 +1,490 @@
+/* ============================================================
+   FILE: frontend/styles/globals.css
+   Tech Stack: Tailwind CSS + Custom CSS
+   PURPOSE: Global styles, font imports, CSS variables,
+            custom components, and DeFi visual effects.
+   ============================================================ */
+
+/* ── Import Google Fonts ─────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+/* ── Tailwind Directives ──────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES (Variables)
+   These match the Tailwind config — change once, update everywhere
+   ============================================================ */
+:root {
+  /* Colors */
+  --color-primary:     #00FF88;
+  --color-primary-dim: rgba(0, 255, 136, 0.15);
+  --color-bg:          #080B0F;
+  --color-bg-card:     #0E1318;
+  --color-bg-panel:    #121820;
+  --color-border:      #1A2530;
+  --color-border-glow: rgba(0, 255, 136, 0.4);
+  --color-text:        #F0F4F8;
+  --color-text-muted:  #8BA4B8;
+  --color-danger:      #FF4560;
+  --color-warning:     #FFB800;
+  --color-info:        #0096FF;
+
+  /* Spacing */
+  --sidebar-width:         260px;
+  --sidebar-collapsed:     72px;
+  --header-height:         64px;
+  --mobile-header-height:  56px;
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+}
+
+/* ── Dark mode is DEFAULT for DomainFI ───────────────────── */
+html {
+  background-color: var(--color-bg);
+  color:            var(--color-text);
+  scroll-behavior:  smooth;
+}
+
+/* Light mode overrides */
+html.light {
+  --color-bg:       #F0F4F8;
+  --color-bg-card:  #FFFFFF;
+  --color-bg-panel: #E8EDF2;
+  --color-border:   #D0DAE6;
+  --color-text:     #0A1628;
+  --color-text-muted: #4A6880;
+}
+
+/* ── Base Styles ─────────────────────────────────────────── */
+* {
+  box-sizing:  border-box;
+  margin:      0;
+  padding:     0;
+}
+
+body {
+  font-family:       'Space Grotesk', sans-serif;
+  background-color:  var(--color-bg);
+  color:             var(--color-text);
+  min-height:        100vh;
+  overflow-x:        hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: var(--color-bg); }
+::-webkit-scrollbar-thumb  { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+/* Selection highlight */
+::selection { background: rgba(0, 255, 136, 0.2); color: var(--color-primary); }
+
+/* ============================================================
+   REUSABLE COMPONENT CLASSES
+   Use these with @apply or className="..."
+   ============================================================ */
+@layer components {
+
+  /* ── Cards ───────────────────────────────────────────────── */
+  .card {
+    @apply bg-background-card border border-background-border rounded-xl p-4
+           transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:border-primary/30 hover:shadow-green-sm
+           hover:-translate-y-0.5 cursor-pointer;
+  }
+
+  .card-glow {
+    @apply card border-primary/20 shadow-green-sm;
+    background: linear-gradient(135deg, #0E1318 0%, #0A1A0E 100%);
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────── */
+  .btn-primary {
+    @apply bg-primary text-[#080B0F] font-bold py-2.5 px-5 rounded-lg
+           font-mono text-sm tracking-wider uppercase
+           transition-all duration-200
+           hover:bg-primary/90 hover:shadow-green-md
+           active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply border border-primary/40 text-primary bg-transparent font-semibold
+           py-2.5 px-5 rounded-lg font-mono text-sm tracking-wider uppercase
+           transition-all duration-200
+           hover:bg-primary/10 hover:border-primary hover:shadow-green-sm
+           active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary bg-transparent font-medium py-2 px-4 rounded-lg
+           transition-all duration-200
+           hover:bg-background-hover hover:text-text-primary
+           active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-danger/10 text-danger border border-danger/30 font-semibold
+           py-2.5 px-5 rounded-lg text-sm
+           transition-all duration-200
+           hover:bg-danger/20 hover:border-danger
+           active:scale-95;
+  }
+
+  /* ── Inputs ──────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full bg-background-panel border border-background-border rounded-lg
+           px-4 py-3 text-text-primary font-body text-sm
+           placeholder:text-text-muted
+           transition-all duration-200
+           focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20
+           focus:shadow-green-sm;
+  }
+
+  .input-search {
+    @apply input-field pl-10 font-mono text-base tracking-wide;
+  }
+
+  /* ── Badges ──────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full
+           text-xs font-semibold font-mono uppercase tracking-wider;
+  }
+
+  .badge-green   { @apply badge bg-primary/15 text-primary; }
+  .badge-blue    { @apply badge bg-info/15 text-info; }
+  .badge-yellow  { @apply badge bg-warning/15 text-warning; }
+  .badge-red     { @apply badge bg-danger/15 text-danger; }
+  .badge-gray    { @apply badge bg-text-muted/15 text-text-muted; }
+  .badge-purple  { @apply badge bg-purple-500/15 text-purple-400; }
+
+  /* ── Domain Score Bar ────────────────────────────────────── */
+  .score-bar {
+    @apply h-1.5 rounded-full bg-background-border overflow-hidden;
+  }
+
+  .score-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, var(--color-primary), #00CC6D);
+  }
+
+  /* ── Stat Boxes ──────────────────────────────────────────── */
+  .stat-box {
+    @apply card flex flex-col gap-1;
+  }
+
+  .stat-label {
+    @apply text-xs text-text-muted font-mono uppercase tracking-wider;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold font-display text-text-primary;
+  }
+
+  .stat-change {
+    @apply text-xs font-mono;
+  }
+
+  .stat-change.positive { @apply text-primary; }
+  .stat-change.negative { @apply text-danger; }
+
+  /* ── TLD Pills ───────────────────────────────────────────── */
+  .tld-pill {
+    @apply badge-gray hover:badge-green cursor-pointer transition-colors duration-200;
+  }
+
+  .tld-pill.active { @apply badge-green; }
+
+  /* ── Domain Card ─────────────────────────────────────────── */
+  .domain-card {
+    @apply card-hover flex flex-col gap-3;
+  }
+
+  .domain-name {
+    @apply font-display font-bold text-text-primary tracking-wide;
+  }
+
+  .domain-tld {
+    @apply text-primary font-mono;
+  }
+
+  /* ── Score Grade ─────────────────────────────────────────── */
+  .grade-a  { @apply text-primary font-bold; }
+  .grade-b  { @apply text-info font-bold; }
+  .grade-c  { @apply text-warning font-bold; }
+  .grade-d  { @apply text-danger font-bold; }
+
+  /* ── Loading Skeleton ────────────────────────────────────── */
+  .skeleton {
+    @apply rounded-lg bg-background-border animate-pulse;
+    background: linear-gradient(
+      90deg,
+      var(--color-border) 0%,
+      rgba(26, 37, 48, 0.8) 50%,
+      var(--color-border) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+  }
+
+  /* ── Sidebar Nav Item ────────────────────────────────────── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg
+           text-text-secondary font-medium text-sm
+           transition-all duration-200 cursor-pointer
+           hover:bg-background-hover hover:text-text-primary;
+  }
+
+  .nav-item.active {
+    @apply bg-primary/10 text-primary border-l-2 border-primary
+           pl-[10px];
+  }
+
+  /* ── Mobile Drawer ───────────────────────────────────────── */
+  .drawer-overlay {
+    @apply fixed inset-0 bg-black/70 backdrop-blur-sm z-40
+           transition-opacity duration-300;
+  }
+
+  .drawer {
+    @apply fixed top-0 left-0 h-full w-[280px] z-50
+           bg-background-panel border-r border-background-border
+           overflow-y-auto transition-transform duration-300 ease-out;
+  }
+
+  .drawer.open  { @apply translate-x-0; }
+  .drawer.closed { @apply -translate-x-full; }
+
+  /* Bottom Sheet (mobile) */
+  .bottom-sheet {
+    @apply fixed bottom-0 left-0 right-0 z-50
+           bg-background-panel border-t border-background-border
+           rounded-t-3xl px-4 pt-3 pb-8
+           transition-transform duration-300 ease-out;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .bottom-sheet.open   { @apply translate-y-0; }
+  .bottom-sheet.closed { @apply translate-y-full; }
+
+  /* ── Table ───────────────────────────────────────────────── */
+  .table-wrapper { @apply w-full overflow-x-auto; }
+
+  .table {
+    @apply w-full text-sm;
+    border-collapse: collapse;
+  }
+
+  .table th {
+    @apply text-left text-xs font-mono uppercase tracking-wider
+           text-text-muted px-4 py-3 bg-background-panel
+           border-b border-background-border sticky top-0;
+  }
+
+  .table td {
+    @apply px-4 py-3 border-b border-background-border/50
+           text-text-secondary;
+  }
+
+  .table tr:hover td { @apply bg-background-hover/30; }
+
+  /* ── Alert/Notification ─────────────────────────────────── */
+  .alert {
+    @apply flex items-start gap-3 p-4 rounded-xl border text-sm;
+  }
+
+  .alert-success { @apply alert bg-primary/5 border-primary/20 text-primary; }
+  .alert-warning { @apply alert bg-warning/5 border-warning/20 text-warning; }
+  .alert-danger  { @apply alert bg-danger/5  border-danger/20  text-danger; }
+  .alert-info    { @apply alert bg-info/5    border-info/20    text-info; }
+
+  /* ── Page Header ─────────────────────────────────────────── */
+  .page-header {
+    @apply flex items-center justify-between mb-6;
+  }
+
+  .page-title {
+    @apply font-display text-2xl font-bold text-text-primary;
+  }
+
+  .page-subtitle {
+    @apply text-sm text-text-muted mt-1;
+  }
+
+  /* ── Tabs ────────────────────────────────────────────────── */
+  .tab-bar {
+    @apply flex gap-1 bg-background-panel rounded-xl p-1
+           border border-background-border;
+  }
+
+  .tab-item {
+    @apply flex-1 text-center py-2 px-4 rounded-lg text-sm font-medium
+           text-text-muted transition-all duration-200 cursor-pointer
+           hover:text-text-primary;
+  }
+
+  .tab-item.active {
+    @apply bg-primary/10 text-primary font-semibold;
+  }
+
+  /* ── Glow Divider ────────────────────────────────────────── */
+  .glow-divider {
+    @apply h-px w-full;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0, 255, 136, 0.3) 30%,
+      rgba(0, 255, 136, 0.5) 50%,
+      rgba(0, 255, 136, 0.3) 70%,
+      transparent 100%
+    );
+  }
+
+  /* ── Pulse Dot ───────────────────────────────────────────── */
+  .pulse-dot {
+    @apply w-2 h-2 rounded-full bg-primary;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* ── Wallet Button ───────────────────────────────────────── */
+  .wallet-btn {
+    @apply flex items-center gap-2 bg-primary/10 border border-primary/30
+           text-primary font-mono text-sm px-4 py-2 rounded-xl
+           transition-all duration-200
+           hover:bg-primary/20 hover:border-primary/60 hover:shadow-green-sm
+           cursor-pointer;
+  }
+
+  /* ── Price Display ───────────────────────────────────────── */
+  .price-tag {
+    @apply font-mono font-bold text-primary;
+  }
+
+  /* ── Section header ──────────────────────────────────────── */
+  .section-header {
+    @apply flex items-center gap-2 mb-4;
+  }
+
+  .section-title {
+    @apply font-display font-semibold text-lg text-text-primary;
+  }
+}
+
+/* ============================================================
+   SPECIAL VISUAL EFFECTS
+   ============================================================ */
+
+/* Grid background texture */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* Green glow background radial effect */
+.hero-glow {
+  position: relative;
+}
+
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(0, 255, 136, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Terminal-style typing cursor */
+.cursor-blink::after {
+  content: '|';
+  color: var(--color-primary);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Scan line animation (cyberpunk effect) */
+.scan-lines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-lines::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(transparent, rgba(0, 255, 136, 0.15), transparent);
+  animation: scanLine 4s linear infinite;
+}
+
+/* Number counter animation */
+.counter-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* Smooth appear animation for list items */
+.stagger-item {
+  opacity: 0;
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+.stagger-item:nth-child(1)  { animation-delay: 0.05s; }
+.stagger-item:nth-child(2)  { animation-delay: 0.10s; }
+.stagger-item:nth-child(3)  { animation-delay: 0.15s; }
+.stagger-item:nth-child(4)  { animation-delay: 0.20s; }
+.stagger-item:nth-child(5)  { animation-delay: 0.25s; }
+.stagger-item:nth-child(6)  { animation-delay: 0.30s; }
+.stagger-item:nth-child(7)  { animation-delay: 0.35s; }
+.stagger-item:nth-child(8)  { animation-delay: 0.40s; }
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+
+  /* Prevent horizontal scroll on mobile */
+  body { overflow-x: hidden; }
+
+  /* Larger tap targets */
+  .btn-primary, .btn-outline { min-height: 44px; }
+
+  /* Remove hover effects on touch */
+  .card-hover:hover { transform: none; }
+}
+
+/* Desktop-specific */
+@media (min-width: 1024px) {
+  .hide-desktop { display: none !important; }
+}
